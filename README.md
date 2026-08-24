@@ -61,14 +61,72 @@ yeyu_ws/
 ```
 
 ## 6. 설치 방법
-> ⚠️ 레포에 별도 install 문서가 없어 일반적인 ROS 2 워크스페이스 기준으로 작성했습니다. 실제 환경과 다르면 알려주세요.
-```bash
-# ROS 2 Humble, Nav2, Cartographer가 설치되어 있어야 합니다
+6-1. 사전 준비 (Ubuntu 22.04 + ROS2 Humble)
+bash
+# 시스템 업데이트
+sudo apt update && sudo apt upgrade -y
+
+# ROS2 Humble (이미 설치되어 있지 않다면)
+sudo apt install -y ros-humble-desktop ros-humble-ros-base
+
+# colcon, rosdep
+sudo apt install -y python3-colcon-common-extensions python3-rosdep
+sudo rosdep init   # 이미 초기화되어 있으면 생략
+rosdep update
+6-2. TurtleBot3 / Nav2 관련 ROS2 패키지
+bash
+sudo apt install -y \
+  ros-humble-turtlebot3 \
+  ros-humble-turtlebot3-msgs \
+  ros-humble-turtlebot3-simulations \
+  ros-humble-navigation2 \
+  ros-humble-nav2-bringup \
+  ros-humble-nav2-amcl \
+  ros-humble-cv-bridge \
+  ros-humble-vision-opencv \
+  ros-humble-image-transport \
+  ros-humble-compressed-image-transport \
+  ros-humble-tf2-ros \
+  ros-humble-rclpy
+
+echo 'export TURTLEBOT3_MODEL=burger' >> ~/.bashrc
+source ~/.bashrc
+6-3. Python 라이브러리
+bash
+pip3 install --upgrade pip
+pip3 install \
+  opencv-python \
+  opencv-contrib-python \
+  numpy \
+  pyyaml \
+  pyqt5
+
+cv2.aruco 모듈은 opencv-contrib-python에 포함되어 있으므로 opencv-python만 설치하면 ArUco 인식이 동작하지 않습니다.
+
+6-4. Arduino / OpenCR 개발 환경
+bash
+# Arduino IDE (Ubuntu 저장소 버전 또는 공식 tar.gz 설치)
+sudo apt install -y arduino
+
+# OpenCR 보드 매니저/라이브러리는 Arduino IDE 내 "보드 매니저 URL"에
+# ROBOTIS OpenCR 보드 정의를 추가한 뒤 라이브러리 매니저에서 Dynamixel SDK 설치
+6-5. GUI 대시보드 실행 환경(PyQt5) 추가 시스템 패키지
+bash
+sudo apt install -y python3-pyqt5 libxcb-xinerama0
+6-6. PM2 (자동 실행 관리자)
+bash
+# Node.js / npm 설치 (없다면)
+sudo apt install -y nodejs npm
+
+# PM2 전역 설치
+sudo npm install -g pm2
+6-7. 프로젝트 클론
+bash
 mkdir -p ~/yeyu_ws/src
 cd ~/yeyu_ws/src
-git clone https://github.com/asejyooiw6ipk7ce/yeyu_ws.git .
+git clone <YEYU 저장소 URL> .
+cd ~/yeyu_ws
 rosdep install --from-paths src --ignore-src -r -y
-```
 
 ## 7. 빌드 방법
 ```bash
